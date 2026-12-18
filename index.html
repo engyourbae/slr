@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SyncLutio — Kirim File HP, Tablet, Laptop &amp; Iceboard Langsung, Tanpa Upload</title>
+<meta name="description" content="Kirim foto, musik, video, dan dokumen antara HP, tablet, laptop, dan iceboard. Scan QR atau ketik kode. Langsung antar-perangkat, terenkripsi, tanpa akun, dan file tidak pernah diunggah ke server.">
+<meta name="keywords" content="SyncLutio, kirim file HP ke laptop, kirim file tablet ke laptop, transfer file WiFi, kirim file ke iceboard, transfer file tanpa kabel, kirim foto HP ke laptop, WebRTC, peer to peer, file sharing aman, PWA">
+<meta name="author" content="SyncLutio">
+<meta name="application-name" content="SyncLutio Rust">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://engyourbae.github.io/slr/">
+
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; frame-src blob:; object-src blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SyncLutio">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://engyourbae.github.io/slr/">
+<meta property="og:title" content="SyncLutio — Kirim file antar perangkat, langsung &amp; aman">
+<meta property="og:description" content="Scan QR atau ketik kode, lalu kirim foto, musik, dan dokumen antara HP, tablet, laptop, dan iceboard. Terenkripsi, tanpa akun, tanpa upload ke server.">
+<meta property="og:image" content="https://engyourbae.github.io/slr/icons/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SyncLutio: kirim file antar HP, tablet, laptop, dan iceboard lewat QR atau kode ruang">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SyncLutio — Kirim file antar perangkat, langsung &amp; aman">
+<meta name="twitter:description" content="Scan QR atau ketik kode, lalu kirim file antara HP, tablet, laptop, dan iceboard. Terenkripsi, tanpa akun, tanpa upload ke server.">
+<meta name="twitter:image" content="https://engyourbae.github.io/slr/icons/og-image.png">
+<meta name="twitter:image:alt" content="SyncLutio: kirim file antar HP, tablet, laptop, dan iceboard">
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SyncLutio Rust">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="msapplication-TileColor" content="#ffffff">
+
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/plus-jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script src="js/theme.js"></script>
+<link rel="modulepreload" href="pkg/synclutio.js">
+<link rel="preload" href="pkg/synclutio_bg.wasm" as="fetch" type="application/wasm" crossorigin>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SyncLutio","url":"https://engyourbae.github.io/slr/","description":"Aplikasi web dan PWA untuk mengirim file antara HP, tablet, laptop, dan iceboard secara langsung (peer-to-peer) lewat QR atau kode ruang. Tanpa akun, tanpa upload ke server.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"id","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"featureList":["Kirim file lewat QR atau kode ruang","Transfer langsung antar-perangkat (WebRTC, terenkripsi)","Kode verifikasi untuk memastikan tidak ada pihak ketiga","Preview gambar, video, musik, PDF, dan teks","Tanpa akun dan tanpa pelacak","Mode terang dan gelap","Bisa dipasang sebagai aplikasi (PWA)"]}</script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20.5 14v1.5M20.5 18.5v2h-3M14 20.5v0"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3L16 12l4 4"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M12 3.5v3M12 8.5v2M10 12.5h4v4h-4z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9.5a14 14 0 0 1 18 0M6 13a9.5 9.5 0 0 1 12 0M9 16.5a5 5 0 0 1 6 0"/><path d="M12 19.6v.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M20 4L4 11l6 3 3 6zM10 14L20 4"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 19h19"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="12" rx="1.5"/><path d="M8 20.5h8M12 16.5v4"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17v.01"/></symbol>
+  <symbol id="i-zip" viewBox="0 0 24 24"><path d="M12 4v10M7.5 10l4.5 4.5 4.5-4.5M5 19h14"/></symbol>
+</svg>
+
+<!-- Intro: bagian dari HTML supaya tampil sejak byte pertama saat WASM masih dimuat. Dilepas oleh ui/intro.rs. -->
+<div id="intro" class="intro" aria-hidden="true">
+  <div class="intro-in">
+    <svg class="intro-mark" viewBox="0 0 32 32"><rect class="bg" width="32" height="32" rx="9"/><path class="a1" d="M9 11.5h13M18.5 8l3.5 3.5-3.5 3.5"/><path class="a2" d="M23 20.5H10M13.5 17L10 20.5l3.5 3.5"/></svg>
+    <div class="intro-name">Sync<b>Lutio</b><span class="rust-tag">RUST</span></div>
+    <div class="intro-sec"><svg class="i"><use href="#i-shield"/></svg><span>TERENKRIPSI · LANGSUNG · TANPA AKUN</span></div>
+    <i class="intro-bar"></i>
+  </div>
+</div>
+
+<!-- Kerangka pra-WASM: header + skeleton. Dilepas oleh ui::ready() begitu Leptos selesai merender versi sebenarnya. -->
+<div id="preboot">
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./" aria-label="SyncLutio, beranda">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="bg" width="32" height="32" rx="9"/><path class="a1" d="M9 11.5h13M18.5 8l3.5 3.5-3.5 3.5"/><path class="a2" d="M23 20.5H10M13.5 17L10 20.5l3.5 3.5"/></svg>
+      <span class="brand-name">Sync<b>Lutio</b></span>
+      <span class="rust-tag">RUST</span>
+    </a>
+    <div class="top-r">
+      <span id="pill" class="pill" hidden></span>
+      <button id="btn-install" class="btn sm" hidden type="button"><svg class="i"><use href="#i-down"/></svg><span>Pasang</span></button>
+      <button id="btn-leave-top" class="btn sm out-danger" hidden type="button"><svg class="i"><use href="#i-logout"/></svg><span>Keluar</span></button>
+      <button id="btn-settings" class="icon-btn" type="button" aria-label="Pengaturan"><svg class="i"><use href="#i-sliders"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <noscript><p class="muted">SyncLutio membutuhkan JavaScript dan WebAssembly agar bisa terhubung antar perangkat.</p></noscript>
+  <section id="skel" class="view" aria-hidden="true">
+    <div class="skel-grid">
+      <div class="skel-stack">
+        <span class="sk r w-40 h-28"></span><span class="sk w-100 h-28"></span><span class="sk w-85 h-28"></span><span class="sk w-70 h-14"></span><span class="sk w-30 h-44"></span>
+      </div>
+      <span class="sk w-100 h-260"></span>
+    </div>
+    <div class="skel-stack mt"><span class="sk w-30 h-20"></span><span class="sk w-100 h-200"></span></div>
+  </section>
+</main>
+</div>
+
+<script src="js/vendor/jsqr.js" defer></script>
+<script src="js/vendor/peerjs.min.js" defer></script>
+<script type="module" src="js/boot.js"></script>
+</body>
+</html>

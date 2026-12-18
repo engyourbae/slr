@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "SyncLutio",
-  "short_name": "SyncLutio",
+  "name": "SyncLutio Rust",
+  "short_name": "SyncLutio Rust",
   "description": "Kirim file antar HP, tablet, laptop, dan iceboard secara langsung lewat QR atau kode ruang. Terenkripsi, tanpa akun, tanpa upload ke server.",
   "lang": "id",
   "dir": "ltr",

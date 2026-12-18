@@ -57,6 +57,7 @@ pub const HOST_NOT_BACK: &str = "Host belum kembali. Perangkat lain yang terhubu
 pub const KICKED: &str = "Kamu dikeluarkan dari ruang oleh host.";
 pub const DENIED: &str = "Host menolak permintaanmu.";
 pub const HOST_CLOSED_EARLY: &str = "Host menutup sambungan sebelum menyetujui.";
+pub const DIFF_WIFI: &str = "Perangkat ini tidak satu WiFi dengan host. Sambungkan ke WiFi yang sama lalu coba lagi.";
 pub const JOIN_TIMEOUT: &str = "Ruang tidak ditemukan atau tidak terjangkau. Periksa kodenya.";
 pub const JOIN_UNAVAILABLE: &str = "Kode ruang tidak ditemukan. Periksa lagi atau minta host membuat ruang baru.";
 pub const CODE_FAILED: &str = "Gagal membuat kode ruang. Coba lagi.";

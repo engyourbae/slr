@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://engyourbae.github.io/SyncLutio/sitemap.xml
+Sitemap: https://engyourbae.github.io/slr/sitemap.xml

@@ -38,6 +38,8 @@ pub const P_GUEST: &str = "synclutio-g-";
 /// Batas waktu / percobaan (angka sama dengan js/rtc.js lama).
 pub const OPEN_TIMEOUT_MS: i32 = 12_000;
 pub const JOIN_TIMEOUT_MS: i32 = 20_000;
+/// Mode lokal ketat: host sudah ditemukan tetapi saluran data belum terbuka sesudah selang ini = beda WiFi.
+pub const STRICT_CONNECT_MS: i32 = 8_000;
 pub const HOST_CODE_TRIES: usize = 6;
 pub const RESUME_TRIES: usize = 25;
 pub const RETRY_MS: i32 = 1_500;

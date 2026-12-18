@@ -27,7 +27,7 @@ use super::xfer::{
     ERR_OVERSIZE,
 };
 use super::{
-    host_id, is_guest_id, notice, BYE_FLUSH_MS, HOST_CODE_TRIES, JOIN_TIMEOUT_MS, P_GUEST,
+    host_id, is_guest_id, notice, BYE_FLUSH_MS, HOST_CODE_TRIES, JOIN_TIMEOUT_MS, P_GUEST, STRICT_CONNECT_MS,
     RECONNECT_MS, REDIAL_MAX, REDIAL_MS, REDIAL_PEERS_AFTER, RESUME_TRIES, STRAY_MS,
 };
 use crate::config::{CHUNK, MAX_TEXT, SIGNAL};
@@ -786,6 +786,25 @@ impl Room {
             }
             return Err(PeerErr::of("disconnected"));
         }
+        // Mode lokal ketat: host ditemukan tetapi saluran data tak kunjung terbuka = beda WiFi, langsung keluar ke menu.
+        if self.strict() {
+            let r = self.clone();
+            after_ms(STRICT_CONNECT_MS, move || {
+                let fail = {
+                    let mut st = r.0.borrow_mut();
+                    if st.join_wait == Some(token) {
+                        st.join_wait = None;
+                        !st.destroyed && st.status != RoomStatus::Online
+                    } else {
+                        false
+                    }
+                };
+                if fail {
+                    r.set_status(RoomStatus::Error, Some(notice::DIFF_WIFI.into()));
+                    r.leave(true);
+                }
+            });
+        }
         let r = self.clone();
         after_ms(JOIN_TIMEOUT_MS, move || {
             let fail = {
@@ -840,6 +859,28 @@ impl Room {
             self.redial();
         }
         Ok(())
+    }
+
+    /// Tamu yang belum online dan sambungan ke host gagal (ICE failed): keluar paksa ke menu. `true` bila ditangani.
+    fn fail_wrong_wifi(&self, seq: u64) -> bool {
+        let hit = {
+            let mut st = self.0.borrow_mut();
+            let hit = !st.destroyed && st.host_link_seq == Some(seq) && st.status != RoomStatus::Online;
+            if hit {
+                st.join_wait = None;
+            }
+            hit
+        };
+        if hit {
+            // ditunda satu putaran agar langganan event tidak dilepas saat callback-nya masih berjalan
+            let r = self.clone();
+            spawn_local(async move {
+                sleep(0).await;
+                r.set_status(RoomStatus::Error, Some(notice::DIFF_WIFI.into()));
+                r.leave(true);
+            });
+        }
+        hit
     }
 
     fn dial_host(&self) -> Option<u64> {
@@ -1186,7 +1227,7 @@ impl Room {
         {
             let r = self.clone();
             subs.conn(&conn, "iceStateChanged", move |v| {
-                if v.as_string().as_deref() == Some("failed") {
+                if v.as_string().as_deref() == Some("failed") && !r.fail_wrong_wifi(seq) {
                     r.emit_notice(notice::ice_failed(r.strict()));
                 }
             });

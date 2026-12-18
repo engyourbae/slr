@@ -1,6 +1,6 @@
 [package]
 name = "synclutio"
-version = "1.2.2"
+version = "1.1.1"
 edition = "2021"
 description = "SyncLutio: kirim file antar perangkat lewat WebRTC, ditulis ulang dalam Rust/WASM (Leptos CSR)."
 license = "MIT"

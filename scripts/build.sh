@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build statis ke dist/. Semua URL relatif, jadi jalan di sub-path mana pun (mis. /synclutio-/ di GitHub Pages).
+# Build statis ke dist/. Semua URL relatif, jadi jalan di sub-path mana pun (mis. /slr/ di GitHub Pages).
 # Syarat: rustup target wasm32-unknown-unknown, wasm-bindgen-cli (versi SAMA dengan crate wasm-bindgen di Cargo.lock),
 # opsional binaryen (wasm-opt). Pemakaian: scripts/build.sh [nama-repo]
 set -euo pipefail
@@ -21,8 +21,8 @@ else
 fi
 cp index.html dist/index.html
 cp -R static/. dist/
-# Bila repo bukan "SyncLutio", ganti URL absolut kanonik (canonical, OG, sitemap, robots, 404) ke nama repo.
-if [ -n "$REPO" ] && [ "$REPO" != "SyncLutio" ]; then
-  sed -i "s#/SyncLutio/#/${REPO}/#g" dist/index.html dist/404.html dist/sitemap.xml dist/robots.txt
+# Bila repo bukan "slr", ganti URL absolut kanonik (canonical, OG, sitemap, robots, 404) ke nama repo.
+if [ -n "$REPO" ] && [ "$REPO" != "slr" ]; then
+  sed -i "s#/slr/#/${REPO}/#g" dist/index.html dist/404.html dist/sitemap.xml dist/robots.txt
 fi
 ls -l dist/pkg

@@ -33,6 +33,9 @@ pub fn Header() -> impl IntoView {
                             "Lutio"
                         </b>
                     </span>
+                    <span class="rust-tag">
+                        "RUST"
+                    </span>
                 </a>
                 <div class="top-r">
                     <span id="pill" class="pill" hidden=true/>
@@ -560,7 +563,7 @@ pub fn Footer() -> impl IntoView {
             </span>
             <span>
                 "Kode terbuka · tanpa pelacak · "
-                <a href="#aman" id="foot-safe" hidden=move || route.get() != Route::Home>
+                <a href="#dlg-safe" id="foot-safe" hidden=move || route.get() != Route::Home>
                     "keamanan"
                 </a>
             </span>
@@ -768,7 +771,10 @@ pub fn DlgInstall() -> impl IntoView {
                     <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" inner_html=r#"<rect class="bg" width="32" height="32" rx="9"/><path class="a1" d="M9 11.5h13M18.5 8l3.5 3.5-3.5 3.5"/><path class="a2" d="M23 20.5H10M13.5 17L10 20.5l3.5 3.5"/>"#/>
                     <div>
                         <b>
-                            "SyncLutio"
+                            "SyncLutio "
+                            <span class="rust-tag">
+                                "RUST"
+                            </span>
                         </b>
                         <span class="muted small">
                             "Aplikasi web · gratis · tanpa akun"
@@ -898,6 +904,91 @@ pub fn Toasts() -> impl IntoView {
     }
 }
 
+/// Dialog #dlg-safe: keamanan, kredit, dan lisensi (layar penuh).
+#[component]
+pub fn DlgSafe() -> impl IntoView {
+    view! {
+        <dialog id="dlg-safe" class="dlg full">
+            <div class="dlg-h">
+                <h3>
+                    "Keamanan, kredit & lisensi"
+                </h3>
+                <button class="icon-btn" data-close="" type="button" aria-label="Tutup">
+                    <svg class="i" inner_html=r##"<use href="#i-x"/>"##/>
+                </button>
+            </div>
+            <div class="safe-body">
+                <div class="safe-in">
+                    <section class="safe-sec">
+                        <h4>
+                            <svg class="i" inner_html=r##"<use href="#i-shield"/>"##/>
+                            "Keamanan"
+                        </h4>
+                        <ul>
+                            <li>
+                                "File dikirim langsung dari perangkat ke perangkat lewat WebRTC. Tidak diunggah dan tidak disimpan di server mana pun."
+                            </li>
+                            <li>
+                                "Semua data dienkripsi ujung ke ujung (DTLS). Bandingkan kode verifikasi 6 digit di kedua layar; kalau sama, tidak ada pihak ketiga di tengah."
+                            </li>
+                            <li>
+                                "Setiap perangkat harus diizinkan host. Kode ruang acak dan dibuat baru tiap sesi."
+                            </li>
+                            <li>
+                                "Server perkenalan (PeerJS) hanya mempertemukan dua perangkat. Ia melihat kode ruang dan alamat jaringan, tidak pernah isi file."
+                            </li>
+                            <li>
+                                "Mode lokal ketat membatasi sambungan ke WiFi yang sama, tanpa server STUN."
+                            </li>
+                            <li>
+                                "Riwayat sesi hanya ada di perangkatmu dan dihapus permanen saat kamu keluar dari ruang."
+                            </li>
+                            <li>
+                                "Tanpa akun, tanpa iklan, tanpa pelacak."
+                            </li>
+                        </ul>
+                    </section>
+                    <section class="safe-sec">
+                        <h4>
+                            <svg class="i" inner_html=r##"<use href="#i-link"/>"##/>
+                            "Kredit"
+                        </h4>
+                        <p>
+                            "SyncLutio Rust dibuat oleh Daeng Tio Waldi (engyourbae), ditulis dalam Rust dan WebAssembly."
+                        </p>
+                        <ul>
+                            <li>
+                                "Rust, Leptos, wasm-bindgen, dan crate qrcode (MIT / Apache-2.0)"
+                            </li>
+                            <li>
+                                "PeerJS 1.5.5 (MIT) untuk perkenalan antar perangkat"
+                            </li>
+                            <li>
+                                "jsQR (Apache-2.0) untuk pemindai QR"
+                            </li>
+                            <li>
+                                "Font Plus Jakarta Sans, JetBrains Mono, dan Bricolage Grotesque (SIL Open Font License 1.1)"
+                            </li>
+                        </ul>
+                    </section>
+                    <section class="safe-sec">
+                        <h4>
+                            <svg class="i" inner_html=r##"<use href="#i-doc"/>"##/>
+                            "Lisensi"
+                        </h4>
+                        <p>
+                            "SyncLutio Rust dirilis dengan Lisensi MIT."
+                        </p>
+                        <pre class="mono small safe-lic">
+                            "Copyright (c) 2026 Daeng Tio Waldi\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+                        </pre>
+                    </section>
+                </div>
+            </div>
+        </dialog>
+    }
+}
+
 /// Semua dialog berurutan seperti di HTML lama.
 #[component]
 pub fn Dialogs() -> impl IntoView {
@@ -909,5 +1000,6 @@ pub fn Dialogs() -> impl IntoView {
         <DlgKick/>
         <DlgInstall/>
         <DlgSet/>
+        <DlgSafe/>
     }
 }

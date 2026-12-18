@@ -1,4 +1,4 @@
-# SyncLutio- (Rust/WASM)
+# SyncLutio Rust (Rust/WASM) v1.1.1
 
 Port SyncLutio ke Rust (Leptos 0.6 CSR → WebAssembly). Kirim file HP/tablet/laptop/iceboard lewat WebRTC, QR atau kode ruang 6 karakter.
 **Status: BAGIAN 1 dari 2 selesai** (lihat `PROGRESS.md`). Sambungan antar perangkat belum aktif sampai Bagian 2.
@@ -13,7 +13,7 @@ python3 -m http.server -d dist 8080   # buka http://localhost:8080 (kamera/PWA b
 cargo test                       # tes native: util, ZIP (dicocokkan dengan `unzip`), QR, diferensial terhadap JS lama
 ```
 Deploy: push ke `main`; `.github/workflows/deploy.yml` membangun dan memublikasikan ke GitHub Pages. Semua URL relatif, jadi sub-path
-`/synclutio-/` (atau `/SyncLutio/`) otomatis benar; URL kanonik/OG/sitemap/404 ditulis ulang oleh `scripts/build.sh` sesuai nama repo.
+`/slr/` otomatis benar; URL kanonik/OG/sitemap/404 ditulis ulang oleh `scripts/build.sh` sesuai nama repo.
 Aktifkan Settings → Pages → Source: GitHub Actions.
 
 ## Struktur

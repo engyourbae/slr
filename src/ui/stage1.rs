@@ -110,11 +110,7 @@ pub fn init() {
     // tab "Gabung": fokuskan kolom kode (efek reaktif di ui/mod.rs)
     on_id("foot-safe", "click", |e| {
         e.prevent_default();
-        if let Some(a) = by_id("aman") {
-            let o = web_sys::ScrollIntoViewOptions::new();
-            o.set_behavior(web_sys::ScrollBehavior::Smooth);
-            a.scroll_into_view_with_scroll_into_view_options(&o);
-        }
+        dialogs::open("dlg-safe");
     });
 
     on_id("code-tiles", "click", |_| {
