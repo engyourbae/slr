@@ -119,7 +119,7 @@ Penjelasan lebih dalam ada di `docs/ARCHITECTURE.md` dan `docs/PROTOKOL.md`.
 
 ## Kredit
 
-Dibuat oleh **Daeng Tio Waldi** ([@engyourbae](https://github.com/engyourbae)).
+Dibuat oleh **:** ([@engyourbae](https://github.com/engyourbae)).
 
 Terima kasih kepada proyek sumber terbuka yang dipakai: Rust, Leptos, wasm-bindgen, qrcode (MIT / Apache-2.0), PeerJS (MIT), jsQR (Apache-2.0), serta font Plus Jakarta Sans, JetBrains Mono, dan Bricolage Grotesque (SIL Open Font License 1.1).
 
