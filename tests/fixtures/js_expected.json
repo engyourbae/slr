@@ -1,0 +1,416 @@
+{
+ "names": [
+  [
+   "foto.jpg",
+   "foto.jpg"
+  ],
+  [
+   "../../etc/passwd",
+   "_.._etc_passwd"
+  ],
+  [
+   "a<b>c:d",
+   "a_b_c_d"
+  ],
+  [
+   "a<>:b",
+   "a_b"
+  ],
+  [
+   "...hidden",
+   "hidden"
+  ],
+  [
+   "   ",
+   "file"
+  ],
+  [
+   "",
+   "file"
+  ],
+  [
+   "a\u0000b\u001fc",
+   "a_b_c"
+  ],
+  [
+   "C:\\Users\\x\\file.TXT",
+   "C_Users_x_file.TXT"
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.mp4",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.mp4"
+  ],
+  [
+   "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+   "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+  ],
+  [
+   "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé.png",
+   "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé.png"
+  ],
+  [
+   "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀.jpg",
+   "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀.jpg"
+  ],
+  [
+   " .  lead.txt",
+   "lead.txt"
+  ],
+  [
+   "a|b?c*d.pdf",
+   "a_b_c_d.pdf"
+  ],
+  [
+   "tab\there.txt",
+   "tab_here.txt"
+  ],
+  [
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀.zip",
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.zip"
+  ],
+  [
+   "noext",
+   "noext"
+  ],
+  [
+   ".env",
+   "env"
+  ],
+  [
+   "arsip.tar.gz",
+   "arsip.tar.gz"
+  ],
+  [
+   "FILE.JPEG",
+   "FILE.JPEG"
+  ],
+  [
+   "a.abcdefg",
+   "a.abcdefg"
+  ],
+  [
+   "ab cd",
+   "ab cd"
+  ],
+  [
+   "﻿.x",
+   "x"
+  ],
+  [
+   "CON:",
+   "CON_"
+  ],
+  [
+   "..",
+   "file"
+  ],
+  [
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbb",
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbb"
+  ]
+ ],
+ "labels": [
+  [
+   "  Tablet <Budi>  ",
+   "Tablet Budi"
+  ],
+  [
+   "<>",
+   "Perangkat"
+  ],
+  [
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ],
+  [
+   "Nama\u0007Aneh",
+   "NamaAneh"
+  ],
+  [
+   "",
+   "Perangkat"
+  ],
+  [
+   "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+   "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+  ],
+  [
+   "x ",
+   "x"
+  ],
+  [
+   "　 spasi lebar 　",
+   "spasi lebar"
+  ]
+ ],
+ "classes": [
+  [
+   "Foto.JPG",
+   "application/x-evil",
+   "image",
+   "image/jpeg",
+   "jpg"
+  ],
+  [
+   "a.html",
+   "text/html",
+   "text",
+   "text/plain",
+   "html"
+  ],
+  [
+   "noext",
+   "image/png; charset=x",
+   "image",
+   "image/png",
+   ""
+  ],
+  [
+   "noext",
+   "text/html",
+   "other",
+   "application/octet-stream",
+   ""
+  ],
+  [
+   "a.unknownext",
+   "application/pdf",
+   "pdf",
+   "application/pdf",
+   ""
+  ],
+  [
+   "x.bin",
+   "",
+   "other",
+   "application/octet-stream",
+   "bin"
+  ],
+  [
+   "a.abcdefg",
+   "",
+   "other",
+   "application/octet-stream",
+   ""
+  ],
+  [
+   "a.tar.gz",
+   "",
+   "archive",
+   "application/gzip",
+   "gz"
+  ],
+  [
+   "musik.M4A",
+   "",
+   "audio",
+   "audio/mp4",
+   "m4a"
+  ],
+  [
+   "lagu.opus",
+   "",
+   "audio",
+   "audio/ogg",
+   "opus"
+  ],
+  [
+   "x.apk",
+   "",
+   "app",
+   "application/vnd.android.package-archive",
+   "apk"
+  ],
+  [
+   "doc.DOCX",
+   "application/zip",
+   "doc",
+   "application/octet-stream",
+   "docx"
+  ],
+  [
+   "v.mov",
+   "",
+   "video",
+   "video/quicktime",
+   "mov"
+  ],
+  [
+   "n.svg",
+   "",
+   "image",
+   "image/svg+xml",
+   "svg"
+  ],
+  [
+   "n",
+   "AUDIO/MPEG",
+   "audio",
+   "audio/mpeg",
+   ""
+  ],
+  [
+   "a.",
+   "",
+   "other",
+   "application/octet-stream",
+   ""
+  ],
+  [
+   ".png",
+   "",
+   "image",
+   "image/png",
+   "png"
+  ]
+ ],
+ "sizes": [
+  [
+   0,
+   "0 B"
+  ],
+  [
+   1,
+   "1 B"
+  ],
+  [
+   1023,
+   "1023 B"
+  ],
+  [
+   1024,
+   "1.00 KB"
+  ],
+  [
+   1025,
+   "1.00 KB"
+  ],
+  [
+   1536,
+   "1.50 KB"
+  ],
+  [
+   10239,
+   "10.00 KB"
+  ],
+  [
+   10240,
+   "10.0 KB"
+  ],
+  [
+   102399,
+   "100.0 KB"
+  ],
+  [
+   102400,
+   "100 KB"
+  ],
+  [
+   1048576,
+   "1.00 MB"
+  ],
+  [
+   26214400,
+   "25.0 MB"
+  ],
+  [
+   1073741824,
+   "1.00 GB"
+  ],
+  [
+   5000000000000,
+   "4.55 TB"
+  ],
+  [
+   1000000000000000,
+   "909 TB"
+  ],
+  [
+   -5,
+   "–"
+  ],
+  [
+   "NaN",
+   "–"
+  ],
+  [
+   "Infinity",
+   "–"
+  ],
+  [
+   1023.5,
+   "1023.5 B"
+  ],
+  [
+   999999,
+   "977 KB"
+  ]
+ ],
+ "devices": [
+  [
+   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36",
+   0,
+   "Windows · Chrome"
+  ],
+  [
+   "Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36",
+   5,
+   "Android · Chrome"
+  ],
+  [
+   "Mozilla/5.0 (Linux; Android 13; SM-X700) AppleWebKit/537.36 Chrome/120.0 Safari/537.36",
+   5,
+   "Tablet Android · Chrome"
+  ],
+  [
+   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/17.0 Safari/605.1.15",
+   5,
+   "iPad · Safari"
+  ],
+  [
+   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/17.0 Safari/605.1.15",
+   0,
+   "Mac · Safari"
+  ],
+  [
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1",
+   5,
+   "iPhone · Safari"
+  ],
+  [
+   "Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 Chrome/120.0 Safari/537.36",
+   0,
+   "Chromebook · Chrome"
+  ],
+  [
+   "Mozilla/5.0 (X11; Linux x86_64; rv:121.0) Gecko/20100101 Firefox/121.0",
+   0,
+   "Linux · Firefox"
+  ],
+  [
+   "Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 Chrome/120.0 Safari/537.36 Edg/120.0",
+   0,
+   "Windows · Edge"
+  ],
+  [
+   "Mozilla/5.0 (Linux; Android 12; SAMSUNG SM-T500) AppleWebKit/537.36 SamsungBrowser/23.0 Chrome/115 Safari/537.36",
+   5,
+   "Tablet Android · Samsung"
+  ],
+  [
+   "Mozilla/5.0 (Linux; U; Android 4.4; Silk/3.0) Tablet",
+   5,
+   "Tablet Android"
+  ],
+  [
+   "",
+   0,
+   "Perangkat"
+  ],
+  [
+   "Foo Tablet Bar",
+   0,
+   "Tablet"
+  ]
+ ]
+}

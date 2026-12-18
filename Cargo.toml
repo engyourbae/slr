@@ -1,0 +1,57 @@
+[package]
+name = "synclutio"
+version = "1.2.2"
+edition = "2021"
+description = "SyncLutio: kirim file antar perangkat lewat WebRTC, ditulis ulang dalam Rust/WASM (Leptos CSR)."
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+leptos = { version = "0.6", features = ["csr"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde-wasm-bindgen = "0.6"
+serde_json = "1"
+qrcode = { version = "0.14", default-features = false }
+console_error_panic_hook = "0.1"
+
+[dependencies.web-sys]
+version = "0.3"
+features = [
+  "Window", "Document", "Element", "HtmlElement", "HtmlInputElement", "HtmlTextAreaElement", "HtmlDialogElement",
+  "HtmlVideoElement", "HtmlCanvasElement", "HtmlAnchorElement", "HtmlCollection", "DomTokenList", "CssStyleDeclaration",
+  "Node", "NodeList", "Text", "Event", "EventTarget", "KeyboardEvent", "MouseEvent", "CustomEvent",
+  "Location", "History", "Navigator", "Storage", "Crypto", "SubtleCrypto",
+  "Blob", "BlobPropertyBag", "File", "FileList", "Url", "CanvasRenderingContext2d", "ImageData",
+  "MediaDevices", "MediaStream", "MediaStreamTrack", "MediaStreamConstraints", "MediaTrackConstraints",
+  "IdbFactory", "IdbDatabase", "IdbOpenDbRequest", "IdbRequest", "IdbTransaction", "IdbTransactionMode",
+  "RtcPeerConnection", "RtcSessionDescription", "RtcDataChannel",
+  "IdbObjectStore", "IdbObjectStoreParameters", "IdbVersionChangeEvent", "DomException",
+  "console", "Performance", "ScrollIntoViewOptions", "ScrollBehavior", "AddEventListenerOptions", "FocusOptions", "SubmitEvent"
+]
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3"
+sha2 = "0.10"
+
+[features]
+# Hanya untuk e2e/rtc-selftest.mjs: mengekspor fungsi uji dua-peer. JANGAN dinyalakan di build produksi.
+selftest = []
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"
+
+# leptos_macro 0.6 memakai syn 2 dengan fitur "full" saja, tetapi memanggil `syn::visit_mut`. Biasanya fitur itu
+# dinyalakan secara kebetulan oleh crate lain; pada versi terbaru crate-crate itu pindah ke syn 3 sehingga build
+# gagal. Build-dependency ini menyalakannya secara eksplisit untuk sisi host (proc-macro). Hapus bila pindah ke Leptos 0.7+.
+[build-dependencies]
+syn = { version = "2", default-features = false, features = ["visit-mut", "full", "parsing", "printing", "derive", "clone-impls", "proc-macro"] }
