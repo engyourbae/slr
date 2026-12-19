@@ -1,4 +1,4 @@
-/* SyncLutio Rust v2.0.0 — Plus Jakarta Sans + JetBrains Mono, tema terang (utama) & gelap */
+/* SyncLutio Rust v2.0.2 — Plus Jakarta Sans + JetBrains Mono, tema terang (utama) & gelap */
 @font-face{font-family:"Jakarta";src:url("../fonts/plus-jakarta.woff2") format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"JBMono";src:url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"JBMono";src:url("../fonts/jetbrains-mono-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
@@ -449,3 +449,16 @@ dialog{touch-action:pan-x pan-y}
 .icon-btn[data-close]:hover{background:var(--hover);border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 26%,transparent),var(--shadow-s)}
 .icon-btn[data-close]:active{transform:scale(.92);background:var(--accent-tint);border-color:var(--accent)}
 .icon-btn[data-close] .i{width:20px;height:20px;stroke-width:2.1}
+
+/* ---------- v2.0.2: pill ringkas "• N", header tidak terdorong, transisi tema melingkar ---------- */
+.brand{flex:0 0 auto;min-width:auto}
+.top-r{flex:0 1 auto;min-width:0}
+.pill.on{padding:0 11px;gap:6px}
+.pill .pn{font-weight:700;font-size:12.5px;letter-spacing:0;line-height:1}
+.pill .pt{display:inline-block;overflow:hidden;white-space:nowrap;max-width:0;opacity:0;margin-left:-6px;transition:max-width .6s var(--ease),opacity .45s ease,margin .6s var(--ease)}
+.pill[data-peek] .pt{max-width:120px;opacity:1;margin-left:0}
+@property --sl-r{syntax:"<length>";inherits:false;initial-value:0px}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2;-webkit-mask-image:radial-gradient(circle at var(--sl-x,50%) var(--sl-y,50%),#000 calc(var(--sl-r) - 90px),transparent var(--sl-r));mask-image:radial-gradient(circle at var(--sl-x,50%) var(--sl-y,50%),#000 calc(var(--sl-r) - 90px),transparent var(--sl-r))}
+html.theme-switching *,html.theme-switching *::before,html.theme-switching *::after{transition:none!important}
