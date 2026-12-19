@@ -6,7 +6,7 @@
 
 **Kirim file antar HP, tablet, laptop, dan iceboard secara langsung. Terenkripsi, tanpa akun, tanpa upload ke server.**
 
-[![Versi](https://img.shields.io/badge/versi-2.0.0-ff5a1f)](#)
+[![Versi](https://img.shields.io/badge/versi-2.0.2-ff5a1f)](#)
 [![Lisensi](https://img.shields.io/badge/lisensi-MIT-101216)](LICENSE)
 [![PWA](https://img.shields.io/badge/PWA-siap%20dipasang-101216)](#pasang-sebagai-aplikasi)
 [![Rust](https://img.shields.io/badge/ditulis%20dengan-Rust%20%2B%20WebAssembly-ff5a1f)](#teknologi)
