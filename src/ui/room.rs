@@ -77,6 +77,7 @@ thread_local! {
     static SNAP_TIMER: RefCell<Option<Interval>> = const { RefCell::new(None) };
     static QR_AUTO: Cell<bool> = const { Cell::new(false) };
     static PERSIST_WARNED: Cell<bool> = const { Cell::new(false) };
+    static LOW_WARNED: Cell<bool> = const { Cell::new(false) };
     static SCANNER: RefCell<Option<Scanner>> = const { RefCell::new(None) };
     static DRAG_N: Cell<i32> = const { Cell::new(0) };
     static GOT_N: Cell<usize> = const { Cell::new(0) };
@@ -547,6 +548,27 @@ fn flush() {
     pwa::wake(active_count() > 0);
 }
 
+/// Pastikan ada ruang untuk salinan riwayat `size` byte. Bila kurang, lepaskan salinan paling lama yang aman dilepas
+/// (hanya bila hasilnya cukup). Pengiriman dan penerimaan sendiri tidak pernah dibatasi.
+async fn make_room(size: f64) -> bool {
+    let Some((usage, quota)) = store::quota::estimate().await else { return true };
+    if store::quota::can_keep(size, usage, quota) {
+        return true;
+    }
+    let need = store::quota::shortfall(size, usage, quota);
+    let (ids, freed) = store::quota::plan_release(&store::releasable().await, need);
+    if freed < need {
+        return false;
+    }
+    for id in &ids {
+        store::drop_blob(id).await;
+    }
+    if !LOW_WARNED.with(|c| c.replace(true)) {
+        toast("Penyimpanan menipis: salinan riwayat lama dilepas agar transfer tetap lancar.", false, 4500);
+    }
+    true
+}
+
 fn persist(r: &Room, it: &Item) {
     if it.persisted || it.state != State::Done {
         return;
@@ -562,6 +584,16 @@ fn persist(r: &Room, it: &Item) {
         (ItemKind::File, ItemDir::Out) => None,
     };
     spawn_local(async move {
+        let mut blob = blob;
+        let size = blob.as_ref().map(|b| b.size());
+        if let Some(size) = size {
+            if !make_room(size).await {
+                blob = None;
+                if !LOW_WARNED.with(|c| c.replace(true)) {
+                    toast("Penyimpanan perangkat menipis: file ini tidak disimpan di riwayat, tetap bisa diunduh sekarang.", true, 5200);
+                }
+            }
+        }
         if store::save(&meta, blob.as_ref()).await.is_err() && !PERSIST_WARNED.with(|c| c.replace(true)) {
             toast("Penyimpanan penuh: riwayat mungkin tidak bertahan setelah refresh.", true, 5000);
         }
