@@ -191,6 +191,34 @@ pub async fn patch_saved(id: &str, saved: bool) {
     }
 }
 
+/// Hapus hanya salinan (blob) item `id`; metadata tetap ada sehingga item masih tampil di riwayat.
+pub async fn drop_blob(id: &str) {
+    let _ = drop_blob_inner(id).await;
+}
+
+async fn drop_blob_inner(id: &str) -> Result<(), JsValue> {
+    let db = open().await?;
+    let tx = db.transaction_with_str_and_mode(BLOBS, IdbTransactionMode::Readwrite)?;
+    tx.object_store(BLOBS)?.delete(&JsValue::from_str(id))?;
+    JsFuture::from(tx_promise(&tx)).await.map(|_| ())
+}
+
+/// Salinan yang aman dilepas saat ruang menipis: keluaran (file asli masih ada di pengirim)
+/// dan masuk yang sudah diunduh. Salinan masuk yang belum diunduh tidak pernah dilepas.
+pub async fn releasable() -> Vec<super::quota::Held> {
+    let Ok(all) = load_all().await else { return Vec::new() };
+    all.into_iter()
+        .filter_map(|s| {
+            let b = s.blob?;
+            if s.meta.dir == "out" || s.meta.saved {
+                Some(super::quota::Held { id: s.meta.id, size: b.size(), at: s.meta.at })
+            } else {
+                None
+            }
+        })
+        .collect()
+}
+
 pub async fn del(id: &str) {
     let _ = del_inner(id).await;
 }
