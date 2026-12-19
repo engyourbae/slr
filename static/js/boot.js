@@ -137,6 +137,30 @@ import init from '../pkg/synclutio.js';
   }, true);
 })();
 
+/* Startup ringan: jsQR (cadangan pemindai) baru dimuat saat senggang atau sentuhan pertama, bukan saat start.
+   Sapuan penyimpanan: minta service worker membersihkan cache lama dan titipan Bagikan yang kedaluwarsa. */
+(function () {
+  function loadJsqr() {
+    if (window.jsQR || document.getElementById('jsqr')) return;
+    var s = document.createElement('script');
+    s.id = 'jsqr';
+    s.src = 'js/vendor/jsqr.js';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  document.addEventListener('pointerdown', loadJsqr, { once: true, capture: true });
+  function idle() {
+    loadJsqr();
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage('sweep');
+    } catch (e) { /* abaikan */ }
+  }
+  window.addEventListener('load', function () {
+    if (window.requestIdleCallback) window.requestIdleCallback(idle, { timeout: 4000 });
+    else setTimeout(idle, 2000);
+  });
+})();
+
 init().catch(function (e) {
   console.error('SyncLutio gagal memuat WASM', e);
   var m = document.querySelector('#preboot main');
