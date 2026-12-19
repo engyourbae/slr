@@ -6,7 +6,7 @@
 
 **Kirim file antar HP, tablet, laptop, dan iceboard secara langsung. Terenkripsi, tanpa akun, tanpa upload ke server.**
 
-[![Versi](https://img.shields.io/badge/versi-2.0.2-ff5a1f)](#)
+[![Versi](https://img.shields.io/badge/versi-2.1.2-ff5a1f)](#)
 [![Lisensi](https://img.shields.io/badge/lisensi-MIT-101216)](LICENSE)
 [![PWA](https://img.shields.io/badge/PWA-siap%20dipasang-101216)](#pasang-sebagai-aplikasi)
 [![Rust](https://img.shields.io/badge/ditulis%20dengan-Rust%20%2B%20WebAssembly-ff5a1f)](#teknologi)
@@ -50,6 +50,8 @@ Cocok untuk memindahkan foto dari HP ke laptop, mengirim dokumen ke iceboard kel
 - Sesi bertahan saat halaman dimuat ulang.
 - Tema terang dan gelap mengikuti perangkat.
 - Nama perangkat bisa diatur sendiri agar mudah dikenali di daftar.
+- Penyimpanan membersihkan dirinya sendiri: riwayat sesi dihapus saat keluar, salinan lama dilepas otomatis bila ruang perangkat menipis (kirim dan terima file tidak pernah dibatasi), dan titipan menu Bagikan yang tidak dibuka hilang setelah 24 jam.
+- Buka aplikasi cepat: shell tersimpan di perangkat sehingga tampil instan dan bisa dipakai offline; versi baru terpasang otomatis di latar belakang.
 - Lencana pada tiap perangkat menunjukkan jenis sambungan (satu WiFi atau lewat internet).
 
 ## Pasang sebagai aplikasi
@@ -94,6 +96,7 @@ cargo install wasm-bindgen-cli --version "$(awk '/^name = "wasm-bindgen"$/{getli
 scripts/build.sh                        # hasil statis ada di dist/
 python3 -m http.server -d dist 8080     # buka http://localhost:8080
 cargo test                              # tes native
+node e2e/sweep-test.mjs                 # tes aturan kedaluwarsa titipan Bagikan
 ```
 
 Kamera dan fitur PWA membutuhkan HTTPS atau `localhost`.
