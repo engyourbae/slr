@@ -62,3 +62,21 @@ fn jsqr_is_lazy_loaded_not_a_startup_script() {
     assert!(BOOT.contains("js/vendor/jsqr.js") && BOOT.contains("requestIdleCallback"));
     assert!(SW.contains("'js/vendor/jsqr.js'"), "tetap di-precache untuk offline");
 }
+
+const ROOM_UI: &str = include_str!("../src/ui/room.rs");
+const SHELL_UI: &str = include_str!("../src/ui/shell.rs");
+
+#[test]
+fn csp_lets_the_browser_pdf_viewer_run_inside_blob_iframes() {
+    assert!(INDEX.contains("frame-src blob: chrome-extension:"));
+    assert!(INDEX.contains("object-src blob: chrome-extension:"));
+}
+
+#[test]
+fn destructive_and_download_actions_use_the_custom_confirm_dialog() {
+    assert!(SHELL_UI.contains(r#"id="dlg-confirm""#) && SHELL_UI.contains("<DlgConfirm/>"));
+    assert!(!ROOM_UI.contains("confirm_with_message"), "jangan memakai confirm() bawaan browser");
+    for title in ["\"Bersihkan riwayat?\"", "\"Hapus dari daftar?\"", "\"Hapus pesan ini?\"", "\"Unduh file ini?\"", "\"Unduh semua file?\""] {
+        assert!(ROOM_UI.contains(title), "konfirmasi hilang: {title}");
+    }
+}
