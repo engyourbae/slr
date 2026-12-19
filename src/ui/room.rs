@@ -425,7 +425,15 @@ fn on_peers() {
     if let Some(pill) = by_id("pill") {
         set_hidden("pill", false);
         pill.set_class_name(if n > 0 { "pill on" } else { "pill wait" });
-        pill.set_text_content(Some(&if n > 0 { format!("{n} TERHUBUNG") } else { "MENUNGGU".into() }));
+        if n > 0 {
+            pill.set_inner_html(&format!("<span class=\"pn\">{n}</span><span class=\"pt\">TERHUBUNG</span>"));
+            let _ = pill.set_attribute("aria-label", &format!("{n} perangkat terhubung"));
+            let _ = pill.set_attribute("title", &format!("{n} perangkat terhubung"));
+        } else {
+            pill.set_text_content(Some("MENUNGGU"));
+            let _ = pill.remove_attribute("aria-label");
+            let _ = pill.remove_attribute("title");
+        }
     }
     render_targets(&devs);
     if let Some(d) = by_id("drop") {
