@@ -1,5 +1,5 @@
 /* SyncLutio service worker: cache shell agar bisa dibuka offline + penerima menu Bagikan (Android). */
-const V = 'synclutio-shell-v1.2.1-rs5';
+const V = 'synclutio-shell-v2.0.0-rs6';
 const SHARE = 'synclutio-share';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
