@@ -29,3 +29,36 @@ fn vendored_peerjs_exposes_global_peer() {
     assert!(js.contains("window.Peer="), "extern wasm-bindgen memakai global `Peer`");
     assert!(js.contains("1.5.5"));
 }
+
+const BUILD_SH: &str = include_str!("../scripts/build.sh");
+const SWEEP: &str = include_str!("../static/js/sweep.js");
+const BOOT: &str = include_str!("../static/js/boot.js");
+
+#[test]
+fn service_worker_is_cache_first_and_precaches_sweep_rules() {
+    assert!(SW.contains("importScripts('js/sweep.js')"));
+    assert!(SW.contains("'js/sweep.js'"), "sweep.js harus ikut di-precache agar SW bisa naik offline");
+    assert!(SW.contains("cacheFirst(req, true)") && SW.contains("cacheFirst(req, false)"));
+    // jaringan-dulu dengan cache:'no-cache' pada setiap aset adalah penyebab buka aplikasi lambat; tidak boleh kembali
+    assert!(!SW.contains("cache: 'no-cache'"));
+}
+
+#[test]
+fn shared_files_are_stamped_and_swept() {
+    assert_eq!(SW.matches("'X-Saved': stamp").count(), 2, "file dan teks titipan sama-sama diberi cap waktu");
+    assert!(SW.contains("SLSweep.expired("));
+    assert!(SW.contains("e.data === 'sweep'"));
+    assert!(SWEEP.contains("24 * 60 * 60 * 1000"));
+}
+
+#[test]
+fn build_stamps_service_worker_cache_name() {
+    assert!(BUILD_SH.contains("sed -i \"s#^const V = .*#const V = 'synclutio-shell-v${APP_VER}-$(date +%s)';#\" dist/sw.js"));
+}
+
+#[test]
+fn jsqr_is_lazy_loaded_not_a_startup_script() {
+    assert!(!INDEX.contains("js/vendor/jsqr.js"), "jsQR hanya cadangan pemindai; jangan dimuat saat start");
+    assert!(BOOT.contains("js/vendor/jsqr.js") && BOOT.contains("requestIdleCallback"));
+    assert!(SW.contains("'js/vendor/jsqr.js'"), "tetap di-precache untuk offline");
+}
