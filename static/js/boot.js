@@ -38,6 +38,64 @@ import init from '../pkg/synclutio.js';
   PC.__slGuard = true;
 })();
 
+/* Perilaku layar: kunci zoom/cubit, matikan seleksi dan menu tekan-lama (kecuali kolom isian), tanpa tarik-untuk-refresh,
+   muat ulang hanya lewat logo/nama, dan animasi pill status "MENUNGGU" -> "N TERHUBUNG". */
+(function () {
+  var D = document;
+  function inField(t) {
+    var el = t && t.nodeType === 1 ? t : t && t.parentElement;
+    return !!(el && el.closest && el.closest('input,textarea,[contenteditable="true"]'));
+  }
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (n) {
+    D.addEventListener(n, function (e) { e.preventDefault(); }, { passive: false });
+  });
+  D.addEventListener('touchmove', function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  D.addEventListener('wheel', function (e) { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+  D.addEventListener('selectstart', function (e) { if (!inField(e.target)) e.preventDefault(); });
+  D.addEventListener('contextmenu', function (e) { if (!inField(e.target)) e.preventDefault(); });
+  D.addEventListener('dragstart', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'IMG' || t === 'A') e.preventDefault();
+  });
+  // satu-satunya cara muat ulang: ketuk logo atau tulisan SyncLutio
+  D.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a.brand');
+    if (a) { e.preventDefault(); window.location.reload(); }
+  });
+
+  // pill: saat berubah dari "wait" (tengah atas layar) ke "on" (posisi di header), terbang lalu membaur ke posisinya
+  var prev = null, first = null, timer = 0;
+  function st(p) { return p.classList.contains('wait') ? 'wait' : p.classList.contains('on') ? 'on' : 'x'; }
+  function note(p) {
+    if (p.hidden) return;
+    var s = st(p);
+    if (s === 'wait') {
+      first = p.getBoundingClientRect();
+      clearTimeout(timer);
+      timer = setTimeout(function () { if (st(p) === 'wait') first = p.getBoundingClientRect(); }, 600);
+    }
+    if (prev === 'wait' && s === 'on' && first && p.animate) {
+      var last = p.getBoundingClientRect();
+      var dx = first.left + first.width / 2 - (last.left + last.width / 2);
+      var dy = first.top + first.height / 2 - (last.top + last.height / 2);
+      p.animate([
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(1.25)', opacity: 0.9, filter: 'blur(1.5px)', offset: 0 },
+        { transform: 'translate(' + dx * 0.15 + 'px,' + dy * 0.15 + 'px) scale(1.08)', opacity: 1, filter: 'blur(0)', offset: 0.72 },
+        { transform: 'translate(0,0) scale(0.96)', opacity: 1, offset: 0.88 },
+        { transform: 'translate(0,0) scale(1)', opacity: 1, offset: 1 }
+      ], { duration: 850, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      first = null;
+    }
+    prev = s;
+  }
+  new MutationObserver(function (ms) {
+    for (var i = 0; i < ms.length; i++) {
+      var t = ms[i].target;
+      if (t && t.id === 'pill') note(t);
+    }
+  }).observe(D.documentElement, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+})();
+
 init().catch(function (e) {
   console.error('SyncLutio gagal memuat WASM', e);
   var m = document.querySelector('#preboot main');

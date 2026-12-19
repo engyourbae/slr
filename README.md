@@ -6,7 +6,7 @@
 
 **Kirim file antar HP, tablet, laptop, dan iceboard secara langsung. Terenkripsi, tanpa akun, tanpa upload ke server.**
 
-[![Versi](https://img.shields.io/badge/versi-1.1.1-ff5a1f)](#)
+[![Versi](https://img.shields.io/badge/versi-1.2.1-ff5a1f)](#)
 [![Lisensi](https://img.shields.io/badge/lisensi-MIT-101216)](LICENSE)
 [![PWA](https://img.shields.io/badge/PWA-siap%20dipasang-101216)](#pasang-sebagai-aplikasi)
 [![Rust](https://img.shields.io/badge/ditulis%20dengan-Rust%20%2B%20WebAssembly-ff5a1f)](#teknologi)
@@ -119,7 +119,7 @@ Penjelasan lebih dalam ada di `docs/ARCHITECTURE.md` dan `docs/PROTOKOL.md`.
 
 ## Kredit
 
-Dibuat oleh **:** ([@engyourbae](https://github.com/engyourbae)).
+Dibuat oleh **Daeng Tio Waldi** ([@engyourbae](https://github.com/engyourbae)).
 
 Terima kasih kepada proyek sumber terbuka yang dipakai: Rust, Leptos, wasm-bindgen, qrcode (MIT / Apache-2.0), PeerJS (MIT), jsQR (Apache-2.0), serta font Plus Jakarta Sans, JetBrains Mono, dan Bricolage Grotesque (SIL Open Font License 1.1).
 
