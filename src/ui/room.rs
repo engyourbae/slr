@@ -78,6 +78,7 @@ thread_local! {
     static QR_AUTO: Cell<bool> = const { Cell::new(false) };
     static PERSIST_WARNED: Cell<bool> = const { Cell::new(false) };
     static LOW_WARNED: Cell<bool> = const { Cell::new(false) };
+    static CONFIRM_CB: RefCell<Option<Box<dyn FnOnce()>>> = RefCell::new(None);
     static SCANNER: RefCell<Option<Scanner>> = const { RefCell::new(None) };
     static DRAG_N: Cell<i32> = const { Cell::new(0) };
     static GOT_N: Cell<usize> = const { Cell::new(0) };
@@ -116,6 +117,21 @@ fn wait_ui(label: &str, title: &str, text: &str) {
     set_text("wait-label", label);
     set_text("wait-title", title);
     set_text("wait-text", text);
+}
+
+/// Konfirmasi kustom: tampilkan #dlg-confirm, jalankan `cb` hanya bila pengguna menekan tombol ya.
+fn confirm(title: &str, text: &str, yes: &str, danger: bool, cb: impl FnOnce() + 'static) {
+    set_text("cf-title", title);
+    set_text("cf-text", text);
+    set_text("cf-go-t", yes);
+    if let Some(b) = by_id("cf-go") {
+        b.set_class_name(if danger { "btn danger" } else { "btn primary" });
+    }
+    if let Some(u) = by_id("cf-use") {
+        let _ = u.set_attribute("href", if danger { "#i-trash" } else { "#i-down" });
+    }
+    CONFIRM_CB.with(|c| *c.borrow_mut() = Some(Box::new(cb)));
+    dialogs::open("dlg-confirm");
 }
 
 fn ibtn(icon_name: &str, label: &str, on_click: impl FnMut() + 'static) -> Option<HtmlElement> {
@@ -744,8 +760,13 @@ fn build_file(it: &Item) -> Option<ItemNode> {
     let dl = ibtn("down", "Unduh", move || {
         if let Some(r) = current_room() {
             if let (Some(blob), Some(item)) = (r.blob_of(&id_dl), r.item(&id_dl)) {
-                dom::download(&blob, &item.name);
-                mark_saved(&id_dl);
+                let id = id_dl.clone();
+                let name = item.name.clone();
+                let label = name.clone();
+                confirm("Unduh file ini?", &label, "Unduh", false, move || {
+                    dom::download(&blob, &name);
+                    mark_saved(&id);
+                });
             }
         }
     })?;
@@ -758,7 +779,13 @@ fn build_file(it: &Item) -> Option<ItemNode> {
     let id_del = it.id.clone();
     let del = ibtn("trash", "Hapus dari daftar", move || {
         if let Some(r) = current_room() {
-            r.remove(&id_del);
+            let name = r.item(&id_del).map(|i| i.name).unwrap_or_default();
+            let id = id_del.clone();
+            confirm("Hapus dari daftar?", &format!("{name} akan dihapus dari riwayat ruang ini."), "Hapus", true, move || {
+                if let Some(r) = current_room() {
+                    r.remove(&id);
+                }
+            });
         }
     })?;
 
@@ -893,9 +920,12 @@ fn build_text(it: &Item) -> Option<ItemNode> {
     })?;
     let id_del = it.id.clone();
     let del_btn = ibtn("trash", "Hapus dari daftar", move || {
-        if let Some(r) = current_room() {
-            r.remove(&id_del);
-        }
+        let id = id_del.clone();
+        confirm("Hapus pesan ini?", "Teks ini akan dihapus dari riwayat ruang ini.", "Hapus", true, move || {
+            if let Some(r) = current_room() {
+                r.remove(&id);
+            }
+        });
     })?;
     let acts = create_with("div", "acts", None)?;
     let _ = acts.append_child(&copy_btn);
@@ -1378,6 +1408,9 @@ fn render_preview() {
                 let _ = fr.set_attribute("title", &it.name);
                 let _ = st.append_child(&fr);
             }
+            if let Some(note) = create_with("div", "pdf-note", Some("Layar sentuh tidak bisa menampilkan PDF di dalam halaman. Buka di tab baru untuk membacanya.")) {
+                let _ = st.append_child(&note);
+            }
             if let Some(btn) = create_with("button", "btn sm pdf-open", None) {
                 let _ = btn.set_attribute("type", "button");
                 if let Some(svg) = icon("ext", "") {
@@ -1708,11 +1741,33 @@ pub fn init() {
         }
     });
     on_id("btn-clear", "click", |_| {
-        let Some(r) = current_room() else { return };
-        for it in r.items() {
-            if !it.state.is_running() {
-                r.remove(&it.id);
-            }
+        if current_room().is_none() {
+            return;
+        }
+        confirm(
+            "Bersihkan riwayat?",
+            "Semua item yang sudah selesai atau dihentikan dihapus dari daftar. Transfer yang sedang berjalan tidak ikut terhapus.",
+            "Bersihkan",
+            true,
+            || {
+                let Some(r) = current_room() else { return };
+                for it in r.items() {
+                    if !it.state.is_running() {
+                        r.remove(&it.id);
+                    }
+                }
+            },
+        );
+    });
+    on_id("cf-no", "click", |_| {
+        CONFIRM_CB.with(|c| c.borrow_mut().take());
+        dialogs::close("dlg-confirm");
+    });
+    on_id("cf-go", "click", |_| {
+        dialogs::close("dlg-confirm");
+        let cb = CONFIRM_CB.with(|c| c.borrow_mut().take());
+        if let Some(cb) = cb {
+            cb();
         }
     });
     on_id("btn-zip", "click", |_| {
@@ -1731,18 +1786,21 @@ pub fn init() {
             .collect();
         let code = r.code().unwrap_or_else(|| "SyncLutio".into());
         let ids: Vec<String> = list.into_iter().map(|i| i.id).collect();
-        set_disabled(&btn, true);
-        spawn_local(async move {
-            match build_zip(entries, None).await {
-                Ok(blob) => {
-                    dom::download(&blob, &format!("SyncLutio-{code}.zip"));
-                    for id in ids {
-                        mark_saved(&id);
+        let n = ids.len();
+        confirm("Unduh semua file?", &format!("{n} file diterima akan dikemas dalam satu ZIP."), "Unduh", false, move || {
+            set_disabled(&btn, true);
+            spawn_local(async move {
+                match build_zip(entries, None).await {
+                    Ok(blob) => {
+                        dom::download(&blob, &format!("SyncLutio-{code}.zip"));
+                        for id in ids {
+                            mark_saved(&id);
+                        }
                     }
+                    Err(err) => toast(&err, true, 2600),
                 }
-                Err(err) => toast(&err, true, 2600),
-            }
-            set_disabled(&btn, false);
+                set_disabled(&btn, false);
+            });
         });
     });
 
@@ -1782,8 +1840,12 @@ pub fn init() {
         let id = PREV_LIST.with(|c| c.borrow().get(PREV_I.with(|i| i.get())).cloned());
         if let (Some(r), Some(id)) = (current_room(), id) {
             if let (Some(blob), Some(it)) = (r.blob_of(&id), r.item(&id)) {
-                dom::download(&blob, &it.name);
-                mark_saved(&id);
+                let name = it.name.clone();
+                let label = name.clone();
+                confirm("Unduh file ini?", &label, "Unduh", false, move || {
+                    dom::download(&blob, &name);
+                    mark_saved(&id);
+                });
             }
         }
     });

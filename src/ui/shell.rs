@@ -904,6 +904,30 @@ pub fn Toasts() -> impl IntoView {
     }
 }
 
+/// Dialog #dlg-confirm: konfirmasi kustom (hapus, bersihkan, unduh) pengganti confirm() bawaan browser.
+#[component]
+pub fn DlgConfirm() -> impl IntoView {
+    view! {
+        <dialog id="dlg-confirm" class="dlg sm">
+            <div class="dlg-h">
+                <h3 id="cf-title"/>
+            </div>
+            <div class="ask">
+                <svg class="i xl" inner_html=r##"<use id="cf-use" href="#i-alert"/>"##/>
+                <p id="cf-text" class="cf-text"/>
+                <div class="row center">
+                    <button id="cf-no" class="btn" type="button">
+                        "Batal"
+                    </button>
+                    <button id="cf-go" class="btn danger" type="button">
+                        <span id="cf-go-t"/>
+                    </button>
+                </div>
+            </div>
+        </dialog>
+    }
+}
+
 /// Dialog #dlg-safe: keamanan, kredit, dan lisensi (layar penuh).
 #[component]
 pub fn DlgSafe() -> impl IntoView {
@@ -1001,5 +1025,6 @@ pub fn Dialogs() -> impl IntoView {
         <DlgInstall/>
         <DlgSet/>
         <DlgSafe/>
+        <DlgConfirm/>
     }
 }
