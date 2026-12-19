@@ -21,6 +21,9 @@ else
 fi
 cp index.html dist/index.html
 cp -R static/. dist/
+# Cap versi+waktu pada nama cache service worker: setiap build otomatis memperbarui shell yang di-cache.
+APP_VER="$(awk -F'"' '/^version *=/{print $2; exit}' Cargo.toml)"
+sed -i "s#^const V = .*#const V = 'synclutio-shell-v${APP_VER}-$(date +%s)';#" dist/sw.js
 # Bila repo bukan "slr", ganti URL absolut kanonik (canonical, OG, sitemap, robots, 404) ke nama repo.
 if [ -n "$REPO" ] && [ "$REPO" != "slr" ]; then
   sed -i "s#/slr/#/${REPO}/#g" dist/index.html dist/404.html dist/sitemap.xml dist/robots.txt
