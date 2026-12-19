@@ -85,6 +85,9 @@ import init from '../pkg/synclutio.js';
         { transform: 'translate(0,0) scale(1)', opacity: 1, offset: 1 }
       ], { duration: 850, easing: 'cubic-bezier(.2,.8,.2,1)' });
       first = null;
+      // kata "TERHUBUNG" tampil sebentar saat terbang, lalu masuk ke dalam kotak menyisakan "• N"
+      p.setAttribute('data-peek', '1');
+      setTimeout(function () { p.removeAttribute('data-peek'); }, 1700);
     }
     prev = s;
   }
@@ -94,6 +97,44 @@ import init from '../pkg/synclutio.js';
       if (t && t.id === 'pill') note(t);
     }
   }).observe(D.documentElement, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+})();
+
+/* Ganti tema: lingkaran halus menyebar dari tombol tema (View Transitions). Tanpa dukungan = langsung ganti. */
+(function () {
+  var passing = false;
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (passing || !t || t.type !== 'radio' || t.name !== 'theme') return;
+    if (!document.startViewTransition) return;
+    e.stopImmediatePropagation();
+    var el = (t.closest && t.closest('label')) || t;
+    var r = el.getBoundingClientRect();
+    var x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var W = window.innerWidth, H = window.innerHeight;
+    var R = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) + 140;
+    var root = document.documentElement;
+    root.style.setProperty('--sl-x', x + 'px');
+    root.style.setProperty('--sl-y', y + 'px');
+    root.classList.add('theme-switching');
+    var vt;
+    try {
+      vt = document.startViewTransition(function () {
+        passing = true;
+        try { t.dispatchEvent(new Event('change', { bubbles: true })); } finally { passing = false; }
+      });
+    } catch (err) {
+      root.classList.remove('theme-switching');
+      passing = true;
+      try { t.dispatchEvent(new Event('change', { bubbles: true })); } finally { passing = false; }
+      return;
+    }
+    vt.ready.then(function () {
+      root.animate({ '--sl-r': ['0px', R + 'px'] },
+        { duration: 900, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards', pseudoElement: '::view-transition-new(root)' });
+    }).catch(function () { /* transisi dilewati */ });
+    vt.finished.then(function () { root.classList.remove('theme-switching'); },
+                     function () { root.classList.remove('theme-switching'); });
+  }, true);
 })();
 
 init().catch(function (e) {
