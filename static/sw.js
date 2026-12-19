@@ -1,7 +1,7 @@
 /* SyncLutio service worker: shell di-cache (cache-first, jadi buka aplikasi instan & offline) + penerima menu Bagikan (Android).
    Nama cache V diberi cap versi+waktu oleh scripts/build.sh pada setiap build, sehingga tiap deploy memperbarui shell. */
 importScripts('js/sweep.js');
-const V = 'synclutio-shell-v2.1.2-rs8';
+const V = 'synclutio-shell-v2.2.2-rs9';
 const SHARE = 'synclutio-share';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
